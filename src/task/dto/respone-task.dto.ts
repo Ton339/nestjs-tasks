@@ -1,4 +1,4 @@
-export interface TaskDTO {
+export class ResponeTaskDto {
   id: number;
   title: string;
   status: string;

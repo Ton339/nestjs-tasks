@@ -1,0 +1,22 @@
+version: '3.8' # Docker Compose version
+
+services:
+  # What containers to run
+  postgres:
+    # Name of this service
+    image: postgres:15-alpine # Use PostgreSQL v15 (lightweight)
+    environment:
+      # Database settings
+      POSTGRES_USER: ${POSTGRES_USER} # Database username
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # Database password (CHANGE IN PRODUCTION!)
+      POSTGRES_DB: ${POSTGRES_DB} # Database name
+    ports:
+      # Make it accessible
+      - '${POSTGRES_PORT}:5432' # Host:Container (default Postgres port)
+    volumes:
+      # Persist data (don't lose it when container stops)
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  # Define the volume
+  postgres_data: # Name it
