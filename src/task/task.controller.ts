@@ -11,8 +11,13 @@ import {
 import { TaskService } from './task.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
-import { ResponeTaskDto } from './dto/respone-task.dto';
+import { PaginationTaskDto } from './dto/pagination-task.dto';
+import {
+  PaginatedTaskResponseDto,
+  ResponeTaskDto,
+} from './dto/respone-task.dto';
 import { DeleteResult, UpdateResult } from 'typeorm';
+import { Query } from '@nestjs/common';
 
 @Controller('task')
 export class TaskController {
@@ -24,8 +29,12 @@ export class TaskController {
   }
 
   @Get()
-  findAll(): Promise<ResponeTaskDto[]> {
-    return this.taskService.findAll();
+  findAll(
+    @Query() query: PaginationTaskDto,
+  ): Promise<PaginatedTaskResponseDto> {
+    const page = query._page ? parseInt(query._page.toString()) : 1;
+    const limit = query._per_page ? parseInt(query._per_page.toString()) : 10;
+    return this.taskService.findAll(page, limit);
   }
 
   @Get(':id')

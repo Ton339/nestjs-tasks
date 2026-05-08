@@ -17,12 +17,27 @@ export class TaskService {
     return await this.taskRepository.save(createTaskDto);
   }
 
-  async findAll(): Promise<ResponeTaskDto[]> {
-    return await this.taskRepository.find({
+  async findAll(page: number = 1, limit: number = 10): Promise<any> {
+    const skip = (page - 1) * limit;
+    const [data, total] = await this.taskRepository.findAndCount({
+      skip,
+      take: limit,
       order: {
         id: 'ASC',
       },
     });
+
+    const totalPages = Math.ceil(total / limit);
+
+    return {
+      first: 1,
+      prev: page > 1 ? page - 1 : null,
+      next: page < totalPages ? page + 1 : null,
+      last: totalPages,
+      pages: totalPages,
+      items: total,
+      data: data,
+    };
   }
 
   async findOne(id: number): Promise<ResponeTaskDto | null> {
